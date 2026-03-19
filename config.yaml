@@ -1,0 +1,22 @@
+model:
+  base_model: microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract
+  num_labels: 3            # yes / no / maybe
+  max_length: 512
+
+training:
+  epochs: 5
+  batch_size: 16
+  learning_rate: 2.0e-5
+  warmup_ratio: 0.1
+  weight_decay: 0.01
+  early_stopping_patience: 2
+  seed: 42
+
+paths:
+  data_dir: data/
+  model_dir: models/
+  log_dir: logs/
+
+wandb:
+  enabled: false           # set to true + add WANDB_API_KEY to use
+  project: clinical-notes-qa
